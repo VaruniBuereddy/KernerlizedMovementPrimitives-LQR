@@ -35,7 +35,7 @@ ax = fig.add_subplot(111, projection='3d')
 
 # Plot each trajectory
 ax.plot(nominal_xyz[:, 0], nominal_xyz[:, 1], nominal_xyz[:, 2], 'r', label='Nominal', linewidth=2)
-ax.plot(stt_xyz[:, 0], stt_xyz[:, 1], stt_xyz[:, 2], 'b', label='STT Learned', linewidth=2)
+ax.plot(stt_xyz[:, 0], stt_xyz[:, 1], stt_xyz[:, 2], 'b', label='STT LfD', linewidth=2)
 ax.plot(kmp_xyz[:, 0], kmp_xyz[:, 1], kmp_xyz[:, 2], 'g', linestyle='--', label='KMP+LQR', linewidth=2)
 ax.plot(dmp_xyz[:, 0], dmp_xyz[:, 1], dmp_xyz[:, 2], 'm', linestyle='--', label='DMP+UMPC', linewidth=2)
 

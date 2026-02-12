@@ -231,6 +231,7 @@ def simulate_closed_loop(Ad, Bd, K_list, xi0, xi_hat_seq, u_ff_seq=None):
         u = u_ff + u_fb
         xi = Ad @ xi + Bd @ u
         xi_traj[t+1] = xi
+    
         u_traj[t] = u
     return xi_traj, u_traj
 
@@ -240,7 +241,7 @@ def run_controller(xi0=None):
     import matplotlib.pyplot as plt
     import os
 
-    csv_path = "/home/iisc-hiro-lab-phd-2/Documents/data/c_1.csv"
+    csv_path = "/home/iisc-hiro-lab-phd-2/Documents/data/w.csv"
     H = 10
     pos_range = 0.02
     noise_std = 2e-3
@@ -334,31 +335,51 @@ def run_controller(xi0=None):
     plt.tight_layout()
     plt.show()
 
-    # 9) Save results
-    save_dir = "/home/iisc-hiro-lab-phd-2/Documents/KMP/C_results"
+    # 8) Save KMP+LQR model
+    save_dir = "/home/iisc-hiro-lab-phd-2/Documents/KMP/W_results"
     os.makedirs(save_dir, exist_ok=True)
-    save_path = os.path.join(save_dir, "lqr_kmp_results.npz")
+    npz_path = os.path.join(save_dir, "kmp_lqr_model.npz")
 
-    np.savez(save_path,
-            t_ref=t_ref,
-            t_act=t_act,
-            xi_ref=xi_hat_seq,
-            xi_act=xi_traj,
-            u_traj=u_traj,
-            acc_ref=acc_ref)
-    print(f"Saved results to {save_path}")
+    # Make K_list a numpy array: (T,3,6)
+    K_arr = np.stack(K_list, axis=0)
+
+    np.savez(
+    npz_path,
+    Mu_ref=Mu_ref,
+    Sigma_ref=Sigma_ref,
+    X_train=X_train,
+    K_list=K_arr,
+    dt=dt,
+    traj_duration=(X_train.max() - X_train.min())
+    )
+
+    print(f"[save] KMP+LQR model to: {npz_path}")
+
+    # 9) Save results
+    # save_dir = "/home/iisc-hiro-lab-phd-2/Documents/KMP/W_results"
+    # os.makedirs(save_dir, exist_ok=True)
+    # save_path = os.path.join(save_dir, "lqr_kmp_results.npz")
+
+    # np.savez(save_path,
+    #         t_ref=t_ref,
+    #         t_act=t_act,
+    #         xi_ref=xi_hat_seq,
+    #         xi_act=xi_traj,
+    #         u_traj=u_traj,
+    #         acc_ref=acc_ref)
+    # print(f"Saved results to {save_path}")
 
     # ---------- New: CSV export ----------
-    csv_path = os.path.join(save_dir, "lqr_kmp_results.csv")
+    # csv_path = os.path.join(save_dir, "lqr_kmp_results.csv")
 
     # Combine time, states, and accelerations into one table
     # xi_ref = [x, y, z, xdot, ydot, zdot]
-    data_csv = np.hstack([t_ref.reshape(-1, 1), xi_hat_seq[:, :3], xi_hat_seq[:, 3:], acc_ref])
+    # data_csv = np.hstack([t_ref.reshape(-1, 1), xi_hat_seq[:, :3], xi_hat_seq[:, 3:], acc_ref])
 
-    header = "t,x,y,z,xdot,ydot,zdot,xddot,yddot,zddot"
-    np.savetxt(csv_path, data_csv, delimiter=",", header=header, comments='')
+    # header = "t,x,y,z,xdot,ydot,zdot,xddot,yddot,zddot"
+    # np.savetxt(csv_path, data_csv, delimiter=",", header=header, comments='')
 
-    print(f"Saved readable trajectory to {csv_path}")
+    # print(f"Saved readable trajectory to {csv_path}")
 
     return u_traj
 

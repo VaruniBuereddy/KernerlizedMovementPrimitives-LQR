@@ -4,8 +4,8 @@ from mpl_toolkits.mplot3d import Axes3D
 import numpy as np
 
 # === FILE PATHS ===
-nominal_path = "/home/iisc-hiro-lab-phd-2/Documents/data/w_1.csv"
-stt_learned_path = "/home/iisc-hiro-lab-phd-2/Documents/KMP/W_results/w_STT_arm_LfD_tst.csv"
+nominal_path = "/home/iisc-hiro-lab-phd-2/Documents/data/w.csv"
+stt_learned_path = "/home/iisc-hiro-lab-phd-2/Documents/KMP/W_results/end_effector_stt.csv"
 kmp_lqr_path = "/home/iisc-hiro-lab-phd-2/Documents/KMP/W_results/lqr_franka_output.csv"
 dmp_umpc_path = "/home/iisc-hiro-lab-phd-2/Documents/DMP_LfD/W_results/lqr_franka_output.csv"
 
@@ -54,6 +54,7 @@ ax.set_xlabel('X (m)')
 ax.set_ylabel('Y (m)')
 ax.set_zlabel('Z (m)')
 ax.set_title('End Effector Trajectories')
+ax.set_zlim(0, 0.5) 
 ax.legend()
 ax.grid(True)
 ax.view_init(elev=25, azim=135)
